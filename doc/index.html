@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCODE Injection Editor — Documentación</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">GI</div>
+      <div class="brand-text">
+        <span class="brand-name">GCODE Injector</span>
+        <span class="brand-version">v1.0.0 · Docs ES</span>
+      </div>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Introducción</div>
+      <a class="nav-link active" data-section="inicio" href="#inicio">
+        <svg class="nav-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        Visión general
+      </a>
+      <a class="nav-link" data-section="instalacion" href="#instalacion">
+        <svg class="nav-icon" viewBox="0 0 16 16"><path d="M8 2v8M5 7l3 3 3-3M2 12h12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        Instalación
+      </a>
+      <a class="nav-link" data-section="quickstart" href="#quickstart">
+        <svg class="nav-icon" viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        Inicio rápido
+      </a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Interfaz</div>
+      <a class="nav-link" data-section="interfaz" href="#interfaz">
+        <svg class="nav-icon" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="11" width="5" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Paneles
+      </a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Motor de inyección</div>
+      <a class="nav-link" data-section="reglas" href="#reglas">
+        <svg class="nav-icon" viewBox="0 0 16 16"><path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Reglas de inyección
+      </a>
+      <a class="nav-link" data-section="bloque" href="#bloque">
+        <svg class="nav-icon" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 7l2 2 4-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Bloque de inyección
+      </a>
+      <a class="nav-link" data-section="simulador" href="#simulador">
+        <svg class="nav-icon" viewBox="0 0 16 16"><path d="M2 12 L4 4 L8 9 L11 5 L14 12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Simulador
+      </a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Gestión</div>
+      <a class="nav-link" data-section="perfiles" href="#perfiles">
+        <svg class="nav-icon" viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        Perfiles
+      </a>
+      <a class="nav-link" data-section="configuracion" href="#configuracion">
+        <svg class="nav-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.5 3.5l1 1M11.5 11.5l1 1M3.5 12.5l1-1M11.5 4.5l1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Configuración
+      </a>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Referencia</div>
+      <a class="nav-link" data-section="flujos" href="#flujos">
+        <svg class="nav-icon" viewBox="0 0 16 16"><path d="M2 4h4v4H2zM10 4h4v4h-4zM4 8v4h8V8" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Flujos de trabajo
+      </a>
+      <a class="nav-link" data-section="fragmentos" href="#fragmentos">
+        <svg class="nav-icon" viewBox="0 0 16 16"><path d="M5 4l-3 4 3 4M11 4l3 4-3 4M8 2l-1.5 12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Fragmentos GCODE
+      </a>
+      <a class="nav-link" data-section="tecnica" href="#tecnica">
+        <svg class="nav-icon" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Referencia técnica
+      </a>
+      <a class="nav-link" data-section="problemas" href="#problemas">
+        <svg class="nav-icon" viewBox="0 0 16 16"><path d="M8 2L1.5 13h13L8 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 7v3M8 11.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Problemas comunes
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Python 3.11+ · PySide6 · Windows
+    </div>
+  </aside>
+
+  <!-- ── Mobile header ── -->
+  <header class="mobile-header">
+    <button class="menu-btn" id="menuBtn" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="mobile-title">GCODE Injector Docs</span>
+  </header>
+
+  <!-- ── Main content ── -->
+  <main class="main" id="main">
+
+    <!-- VISIÓN GENERAL -->
+    <section id="inicio" class="section active">
+      <div class="section-header">
+        <div class="section-label">Introducción</div>
+        <h1>Editor de Inyección GCODE</h1>
+        <p class="lead">Aplicación de escritorio para Windows que transforma archivos GCODE de PrusaSlicer mediante un motor de inyección determinista basado en reglas, con preservación total del estado de la impresora.</p>
+      </div>
+
+      <div class="card-grid cols-2">
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">
+            <svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4zm0 2a1 1 0 100 2 1 1 0 000-2zm-1 4h2v4H9v-4z" fill="currentColor"/></svg>
+          </div>
+          <h3>Motor determinista</h3>
+          <p>Cada inyección produce el mismo resultado exacto. Sin sorpresas, sin efectos secundarios en la impresión.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-green">
+            <svg viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9zM4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" fill="currentColor"/></svg>
+          </div>
+          <h3>Múltiples reglas</h3>
+          <p>Define reglas independientes con sus propios intervalos, rangos de capas y prioridades de ejecución.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-amber">
+            <svg viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.298.021-.597.021-.898a4 4 0 10-4.042 0c0 .3.006.598.021.898h4z" fill="currentColor"/></svg>
+          </div>
+          <h3>Bloque agrupado</h3>
+          <p>Varias reglas en la misma capa se fusionan: un solo Z-hop, un guardado de estado, una restauración.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-purple">
+            <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" fill="currentColor"/></svg>
+          </div>
+          <h3>Preservación de estado</h3>
+          <p>Captura X, Y, Z, E y F antes de inyectar. Restaura todo exactamente al terminar. Sin sub-extrusión.</p>
+        </div>
+      </div>
+
+      <h2>Conceptos clave</h2>
+      <div class="concept-table">
+        <div class="concept-row">
+          <div class="concept-term">Regla de inyección</div>
+          <div class="concept-def">Define QUÉ inyectar, CUÁNDO hacerlo (intervalo, rango de capas) y DÓNDE debe moverse la impresora antes de ejecutar el GCODE.</div>
+        </div>
+        <div class="concept-row">
+          <div class="concept-term">Intervalo</div>
+          <div class="concept-def">Cada cuántas capas se activa la regla. Intervalo N → capas N, 2N, 3N… La capa 0 siempre se omite.</div>
+        </div>
+        <div class="concept-row">
+          <div class="concept-term">Bloque agrupado</div>
+          <div class="concept-def">Cuando varias reglas se activan en la misma capa, el motor las ejecuta dentro de un único bloque estructurado, evitando Z-hops repetidos.</div>
+        </div>
+        <div class="concept-row">
+          <div class="concept-term">Preservación de estado</div>
+          <div class="concept-def">El motor extrae X, Y, Z, E, F de las líneas anteriores al punto de inyección y restaura todos los valores al terminar.</div>
+        </div>
+        <div class="concept-row">
+          <div class="concept-term">Perfil</div>
+          <div class="concept-def">Conjunto de reglas guardadas en <code>profiles.json</code> que puedes cargar y reutilizar en distintos trabajos de impresión.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">ℹ</div>
+        <div>El motor es completamente independiente de la interfaz. Toda la lógica de inyección es testeable de forma aislada, sin instanciar ningún componente de UI.</div>
+      </div>
+    </section>
+
+    <!-- INSTALACIÓN -->
+    <section id="instalacion" class="section">
+      <div class="section-header">
+        <div class="section-label">Instalación</div>
+        <h1>Instalación y configuración</h1>
+        <p class="lead">Dos formas de ejecutar la aplicación: desde el código fuente con Python, o como ejecutable .exe autocontenido para distribución.</p>
+      </div>
+
+      <h2>Requisitos del sistema</h2>
+      <table class="data-table">
+        <thead><tr><th>Componente</th><th>Requisito</th></tr></thead>
+        <tbody>
+          <tr><td>Sistema operativo</td><td>Windows 10 / 11 (64 bits)</td></tr>
+          <tr><td>Python</td><td>3.11 o superior</td></tr>
+          <tr><td>Framework GUI</td><td>PySide6 ≥ 6.6.0</td></tr>
+          <tr><td>Formato GCODE</td><td>Archivos .gcode con marcadores <code class="inline-code">;LAYER:&lt;n&gt;</code> (PrusaSlicer)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Desde código fuente</h2>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <div class="step-title">Descargar el proyecto</div>
+            <p>Descarga o clona la carpeta del proyecto en tu equipo.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <div class="step-title">Instalar dependencias</div>
+            <div class="code-block"><pre><span class="t-muted"># Abre un terminal en la carpeta del proyecto</span>
+pip install -r requirements.txt</pre></div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <div class="step-title">Lanzar la aplicación</div>
+            <div class="code-block"><pre>python main.py</pre></div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Empaquetar como .exe</h2>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <div class="step-title">Instalar PyInstaller</div>
+            <div class="code-block"><pre>pip install pyinstaller</pre></div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <div class="step-title">Compilar con el spec incluido</div>
+            <div class="code-block"><pre>pyinstaller GCodeEditor.spec</pre></div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <div class="step-title">Ejecutable generado en</div>
+            <div class="code-block"><pre>dist\GCodeEditor.exe</pre></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-success">
+        <div class="callout-icon">✓</div>
+        <div>El .exe es completamente autónomo. Cópialo a cualquier equipo Windows y ejecútalo directamente sin necesidad de tener Python instalado.</div>
+      </div>
+
+      <h2>Ejecutar los tests</h2>
+      <div class="code-block"><pre>pip install pytest
+python -m pytest tests/ -v</pre></div>
+      <p>La suite incluye 29 tests que cubren el parser, motor de inyección, modelos y validador. Todos deben pasar en verde.</p>
+    </section>
+
+    <!-- INICIO RÁPIDO -->
+    <section id="quickstart" class="section">
+      <div class="section-header">
+        <div class="section-label">Inicio rápido</div>
+        <h1>De cero a GCODE procesado en 5 pasos</h1>
+        <p class="lead">Guía mínima para obtener tu primer archivo procesado.</p>
+      </div>
+
+      <div class="quicksteps">
+        <div class="qs-item">
+          <div class="qs-num">1</div>
+          <div class="qs-content">
+            <div class="qs-title">Lanzar la aplicación</div>
+            <div class="qs-desc">Ejecuta <code class="inline-code">python main.py</code> o abre <code class="inline-code">GCodeEditor.exe</code>.</div>
+          </div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-num">2</div>
+          <div class="qs-content">
+            <div class="qs-title">Abrir un archivo GCODE</div>
+            <div class="qs-desc">Haz clic en <strong>Abrir archivo GCODE…</strong> en el panel izquierdo y selecciona tu archivo .gcode generado por PrusaSlicer.</div>
+          </div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-num">3</div>
+          <div class="qs-content">
+            <div class="qs-title">Crear una regla de inyección</div>
+            <div class="qs-desc">Haz clic en <strong>+ Añadir</strong>. Ponle un nombre, define el intervalo, el Z-hop, la posición limpia y pega tu bloque GCODE.</div>
+          </div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-num">4</div>
+          <div class="qs-content">
+            <div class="qs-title">Procesar el archivo</div>
+            <div class="qs-desc">Haz clic en <strong>⚙ Procesar GCODE</strong>. El panel derecho muestra el resultado con resaltado de sintaxis y el resumen de inyecciones.</div>
+          </div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-num">5</div>
+          <div class="qs-content">
+            <div class="qs-title">Guardar el resultado</div>
+            <div class="qs-desc">Usa <strong>Guardar como nuevo</strong> para crear un archivo nuevo, o <strong>Sobrescribir</strong> para reemplazar el original (se crea una copia .bak automáticamente).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFAZ -->
+    <section id="interfaz" class="section">
+      <div class="section-header">
+        <div class="section-label">Interfaz</div>
+        <h1>Guía de paneles y controles</h1>
+        <p class="lead">La ventana se divide en un panel izquierdo de controles y un panel derecho de vista previa, separados por un divisor arrastrable.</p>
+      </div>
+
+      <h2>Panel izquierdo — Controles</h2>
+
+      <h3>Sección de archivo</h3>
+      <p>Muestra el nombre del archivo cargado y el número de capas detectadas. El botón <strong>Abrir archivo GCODE…</strong> abre el explorador filtrado a .gcode, .g y .nc.</p>
+
+      <h3>Sección de reglas de inyección</h3>
+      <table class="data-table">
+        <thead><tr><th>Control</th><th>Acción</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-blue">+ Añadir</span></td><td>Abre el editor de reglas para crear una nueva regla de inyección.</td></tr>
+          <tr><td><span class="badge badge-neutral">✎ Editar</span></td><td>Abre la regla seleccionada para editarla. También funciona con doble clic sobre la regla.</td></tr>
+          <tr><td><span class="badge badge-red">✕ Eliminar</span></td><td>Elimina permanentemente la regla seleccionada de la lista.</td></tr>
+          <tr><td><span class="badge badge-neutral">⎘ Duplicar</span></td><td>Crea una copia de la regla con "(copia)" añadido al nombre.</td></tr>
+          <tr><td><span class="badge badge-neutral">Activar/Desactivar</span></td><td>Activa o desactiva la regla sin eliminarla. Las inactivas aparecen en gris y se ignoran al procesar.</td></tr>
+          <tr><td><span class="badge badge-neutral">▲ / ▼</span></td><td>Reordena visualmente la lista. El orden de ejecución real lo determina el campo Prioridad.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Sección de perfiles</h3>
+      <p>El desplegable muestra los perfiles guardados. <strong>Cargar</strong> reemplaza la lista actual de reglas. <strong>Guardar como…</strong> guarda el conjunto actual como perfil nuevo. <strong>Eliminar</strong> borra el perfil seleccionado.</p>
+      <div class="callout callout-info">
+        <div class="callout-icon">ℹ</div>
+        <div>Los perfiles se almacenan en <code class="inline-code">%APPDATA%\GCodeEditor\profiles.json</code> y persisten entre sesiones.</div>
+      </div>
+
+      <h3>Sección de acciones</h3>
+      <table class="data-table">
+        <thead><tr><th>Botón</th><th>Qué hace</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-blue">⚙ Procesar GCODE</span></td><td>Ejecuta el motor con todas las reglas activas. El panel derecho se actualiza con el resultado procesado.</td></tr>
+          <tr><td><span class="badge badge-green">💾 Guardar como nuevo</span></td><td>Guarda el GCODE procesado en un nuevo archivo. El original no se modifica.</td></tr>
+          <tr><td><span class="badge badge-red">⚠ Sobrescribir</span></td><td>Reemplaza el archivo original. Se crea automáticamente una copia .bak antes de sobrescribir.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Panel derecho — Vista previa</h2>
+      <div class="card-grid cols-3">
+        <div class="info-card">
+          <div class="info-card-title">Vista previa GCODE</div>
+          <p>GCODE completo con resaltado de sintaxis. Los bloques inyectados tienen fondo ámbar, comandos G en azul, coordenadas en verde, comentarios en gris.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Resumen de inyección</div>
+          <p>Lista cada capa donde se producirá una inyección con altura Z y nombres de reglas. Se actualiza en tiempo real al cambiar cualquier regla.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Vista diff</div>
+          <p>Comparación lado a lado del archivo original (izquierda) y el resultado procesado (derecha), ambos con resaltado de sintaxis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGLAS -->
+    <section id="reglas" class="section">
+      <div class="section-header">
+        <div class="section-label">Motor de inyección</div>
+        <h1>Reglas de inyección</h1>
+        <p class="lead">Una regla de inyección define completamente cuándo, dónde y qué se inyecta. Cada regla es independiente y opera con su propia lógica.</p>
+      </div>
+
+      <h2>Referencia de campos</h2>
+      <table class="data-table">
+        <thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nombre</strong></td><td><span class="type-badge">texto</span></td><td>Etiqueta visible en la lista y en los comentarios del GCODE generado.</td></tr>
+          <tr><td><strong>Activa</strong></td><td><span class="type-badge">casilla</span></td><td>Si está desmarcada, la regla se ignora completamente al procesar. No hace falta eliminarla.</td></tr>
+          <tr><td><strong>Prioridad</strong></td><td><span class="type-badge">entero</span></td><td>Orden de ejecución cuando varias reglas se activan en la misma capa. Número menor = se ejecuta antes.</td></tr>
+          <tr><td><strong>Cada N capas</strong></td><td><span class="type-badge">entero</span></td><td>Se activa cuando <code class="inline-code">capa % N == 0</code>. La capa 0 siempre se omite.</td></tr>
+          <tr><td><strong>Desde capa</strong></td><td><span class="type-badge">entero</span></td><td>Límite inferior inclusivo. Valor 0 = sin límite inferior.</td></tr>
+          <tr><td><strong>Hasta capa</strong></td><td><span class="type-badge">entero</span></td><td>Límite superior inclusivo. Valor 0 = sin límite superior.</td></tr>
+          <tr><td><strong>Z-hop</strong></td><td><span class="type-badge">decimal</span></td><td>Milímetros que sube Z antes de moverse a la posición limpia. Cuando hay varias reglas, se usa el valor máximo.</td></tr>
+          <tr><td><strong>Posición limpia X/Y</strong></td><td><span class="type-badge">decimal</span></td><td>Coordenadas en mm a las que se mueve la impresora antes de ejecutar el GCODE de esta regla.</td></tr>
+          <tr><td><strong>Bloque GCODE</strong></td><td><span class="type-badge">texto</span></td><td>Comandos a ejecutar en la posición limpia. Se insertan textualmente en el bloque de inyección.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Lógica de evaluación</h2>
+      <p>Para cada capa del archivo, el motor comprueba cada regla activa en este orden. Solo si supera los cuatro filtros, la regla se incluye en el bloque de inyección de esa capa.</p>
+
+      <div class="eval-flow">
+        <div class="eval-step">
+          <div class="eval-num">1</div>
+          <div class="eval-text">¿Está la regla <strong>activa</strong>?</div>
+        </div>
+        <div class="eval-arrow">↓</div>
+        <div class="eval-step">
+          <div class="eval-num">2</div>
+          <div class="eval-text">¿El número de capa es <strong>mayor que 0</strong>?</div>
+        </div>
+        <div class="eval-arrow">↓</div>
+        <div class="eval-step">
+          <div class="eval-num">3</div>
+          <div class="eval-text">¿<strong>capa % intervalo == 0</strong>?</div>
+        </div>
+        <div class="eval-arrow">↓</div>
+        <div class="eval-step">
+          <div class="eval-num">4</div>
+          <div class="eval-text">¿Está dentro del <strong>rango desde / hasta</strong> (si está definido)?</div>
+        </div>
+        <div class="eval-arrow">↓</div>
+        <div class="eval-result">✓ Regla incluida en el bloque de inyección</div>
+      </div>
+
+      <h2>Consejos para el bloque GCODE</h2>
+      <div class="tip-list">
+        <div class="tip-item">
+          <div class="tip-check">✓</div>
+          <div>Al comenzar el bloque, ya estás en la posición limpia. No añadas el movimiento inicial.</div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-check">✓</div>
+          <div>Usa coordenadas absolutas (modo G90, por defecto en PrusaSlicer). Si cambias a G91, vuelve a G90 antes de terminar.</div>
+        </div>
+        <div class="tip-item tip-warn">
+          <div class="tip-check">✗</div>
+          <div>No incluyas <code class="inline-code">G92 E…</code> en tu bloque. El motor lo añade automáticamente al final para restaurar el extrusor.</div>
+        </div>
+        <div class="tip-item tip-warn">
+          <div class="tip-check">✗</div>
+          <div>No cambies a modo relativo (G91) sin restaurar el modo absoluto (G90) antes de terminar el bloque.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE DE INYECCIÓN -->
+    <section id="bloque" class="section">
+      <div class="section-header">
+        <div class="section-label">Motor de inyección</div>
+        <h1>Estructura del bloque de inyección</h1>
+        <p class="lead">Cuando una o más reglas se activan en una capa, el motor genera un bloque estructurado con exactamente un Z-hop, un guardado de estado y una restauración.</p>
+      </div>
+
+      <div class="annotated-code">
+        <div class="ac-line ac-header">
+          <div class="ac-code">; --- INICIO MULTI INYECCIÓN capa=10 reglas=[Limpieza, Purga] ---</div>
+          <div class="ac-note">Cabecera de bloque con capa y nombres de reglas activas</div>
+        </div>
+        <div class="ac-line ac-state">
+          <div class="ac-code">; Estado: X=123.456 Y=67.890 Z=2.000 E=1234.5678 F=1800</div>
+          <div class="ac-note">Estado capturado antes de cualquier movimiento</div>
+        </div>
+        <div class="ac-line ac-hop">
+          <div class="ac-code">G1 Z4.000 F600</div>
+          <div class="ac-note">Z-hop único: usa el <strong>máximo</strong> z_hop entre todas las reglas</div>
+        </div>
+        <div class="ac-spacer"></div>
+        <div class="ac-line ac-rule">
+          <div class="ac-code">; &gt;&gt; Regla: Limpieza (prioridad=0)</div>
+          <div class="ac-note">Primera regla — prioridad más baja</div>
+        </div>
+        <div class="ac-line ac-move">
+          <div class="ac-code">G1 X0.000 Y0.000 F1800</div>
+          <div class="ac-note">Movimiento a la posición limpia de esta regla</div>
+        </div>
+        <div class="ac-line ac-user">
+          <div class="ac-code">&lt;bloque GCODE del usuario&gt;</div>
+          <div class="ac-note">Tu GCODE, insertado textualmente</div>
+        </div>
+        <div class="ac-spacer"></div>
+        <div class="ac-line ac-rule">
+          <div class="ac-code">; &gt;&gt; Regla: Purga (prioridad=1)</div>
+          <div class="ac-note">Segunda regla — prioridad más alta</div>
+        </div>
+        <div class="ac-line ac-move">
+          <div class="ac-code">G1 X10.000 Y0.000 F1800</div>
+          <div class="ac-note">Movimiento a la posición limpia de esta regla</div>
+        </div>
+        <div class="ac-line ac-user">
+          <div class="ac-code">&lt;bloque GCODE del usuario&gt;</div>
+          <div class="ac-note">Tu GCODE, insertado textualmente</div>
+        </div>
+        <div class="ac-spacer"></div>
+        <div class="ac-line ac-restore">
+          <div class="ac-code">G1 Z2.000 F600</div>
+          <div class="ac-note">Restaurar Z a la altura original de la capa</div>
+        </div>
+        <div class="ac-line ac-restore">
+          <div class="ac-code">G1 X123.456 Y67.890 F1800</div>
+          <div class="ac-note">Restaurar posición XY exacta</div>
+        </div>
+        <div class="ac-line ac-extruder">
+          <div class="ac-code">G92 E1234.567890</div>
+          <div class="ac-note">Restaurar posición absoluta del extrusor</div>
+        </div>
+        <div class="ac-line ac-header">
+          <div class="ac-code">; --- FIN MULTI INYECCIÓN capa=10 ---</div>
+          <div class="ac-note">Cierre de bloque</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠</div>
+        <div>El Z-hop, el guardado y la restauración ocurren exactamente <strong>UNA VEZ</strong> por punto de inyección, sin importar cuántas reglas se activen. Esto evita movimientos repetidos y artefactos en la impresión.</div>
+      </div>
+
+      <h2>Extracción de estado</h2>
+      <table class="data-table">
+        <thead><tr><th>Eje / Parámetro</th><th>Letra GCODE</th><th>Valor por defecto si no se encuentra</th></tr></thead>
+        <tbody>
+          <tr><td>Posición X</td><td><code class="inline-code">X</code></td><td>0.0 mm</td></tr>
+          <tr><td>Posición Y</td><td><code class="inline-code">Y</code></td><td>0.0 mm</td></tr>
+          <tr><td>Altura Z</td><td><code class="inline-code">Z</code></td><td>0.0 mm</td></tr>
+          <tr><td>Posición extrusor</td><td><code class="inline-code">E</code></td><td>0.0 mm</td></tr>
+          <tr><td>Velocidad de avance</td><td><code class="inline-code">F</code></td><td>3000 mm/min (configurable)</td></tr>
+        </tbody>
+      </table>
+      <p>Solo se escanean líneas con comandos <code class="inline-code">G0</code> o <code class="inline-code">G1</code>. Comentarios y otros comandos se ignoran en la extracción de coordenadas.</p>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section id="simulador" class="section">
+      <div class="section-header">
+        <div class="section-label">Motor de inyección</div>
+        <h1>Simulador de reglas</h1>
+        <p class="lead">Visualiza en qué capas se activará tu regla antes de procesar el archivo. Ajusta los parámetros y observa el resultado en tiempo real.</p>
+      </div>
+
+      <div class="sim-panel">
+        <div class="sim-controls">
+          <div class="sim-field">
+            <label class="sim-label">Intervalo (cada N capas)</label>
+            <div class="sim-slider-row">
+              <input type="range" id="sim-interval" min="1" max="25" value="5" class="sim-slider">
+              <span class="sim-val" id="iv">5</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label">Total de capas a mostrar</label>
+            <div class="sim-slider-row">
+              <input type="range" id="sim-total" min="15" max="80" value="40" class="sim-slider">
+              <span class="sim-val" id="tv">40</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label">Desde capa (0 = sin límite)</label>
+            <div class="sim-slider-row">
+              <input type="range" id="sim-from" min="0" max="40" value="0" class="sim-slider">
+              <span class="sim-val" id="fv">—</span>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label">Hasta capa (0 = sin límite)</label>
+            <div class="sim-slider-row">
+              <input type="range" id="sim-to" min="0" max="80" value="0" class="sim-slider">
+              <span class="sim-val" id="tov">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-output">
+          <div class="sim-legend">
+            <span class="sim-leg-dot dot-inject"></span><span>Inyección</span>
+            <span class="sim-leg-dot dot-skip"></span><span>Capa 0 (omitida)</span>
+            <span class="sim-leg-dot dot-normal"></span><span>Normal</span>
+            <span class="sim-leg-dot dot-outrange"></span><span>Fuera de rango</span>
+          </div>
+          <div class="layer-grid" id="layerGrid"></div>
+          <div class="sim-summary" id="simSummary"></div>
+        </div>
+      </div>
+
+      <h2>Detección de conflictos</h2>
+      <p>La aplicación alerta cuando dos o más reglas comparten el mismo intervalo y la misma posición limpia. No es un error: las reglas se ejecutan secuencialmente en esa posición. El diálogo te permite continuar o ajustar.</p>
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠</div>
+        <div>Si dos reglas tienen el mismo intervalo pero <strong>diferentes</strong> posiciones limpias, no hay conflicto: el motor genera movimientos separados para cada una dentro del mismo bloque.</div>
+      </div>
+    </section>
+
+    <!-- PERFILES -->
+    <section id="perfiles" class="section">
+      <div class="section-header">
+        <div class="section-label">Gestión</div>
+        <h1>Perfiles</h1>
+        <p class="lead">Un perfil es una colección nombrada de reglas de inyección que puedes guardar y cargar en diferentes trabajos de impresión.</p>
+      </div>
+
+      <h2>Guardar un perfil</h2>
+      <div class="steps-list">
+        <div class="step-item"><div class="step-num">01</div><div class="step-body"><div class="step-title">Configura tus reglas</div><p>Crea y ajusta las reglas de inyección que deseas guardar.</p></div></div>
+        <div class="step-item"><div class="step-num">02</div><div class="step-body"><div class="step-title">Clic en Guardar como…</div><p>Localizado en la sección Perfiles del panel izquierdo.</p></div></div>
+        <div class="step-item"><div class="step-num">03</div><div class="step-body"><div class="step-title">Introduce un nombre</div><p>El perfil queda disponible inmediatamente en el desplegable y persiste entre reinicios.</p></div></div>
+      </div>
+
+      <h2>Cargar un perfil</h2>
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚠</div>
+        <div>Cargar un perfil <strong>reemplaza</strong> la lista actual de reglas. Los cambios no guardados se perderán.</div>
+      </div>
+      <ol class="prose-list">
+        <li>Selecciona un perfil del desplegable.</li>
+        <li>Haz clic en <strong>Cargar</strong>. La lista de reglas se actualiza inmediatamente.</li>
+      </ol>
+
+      <h2>Gestión avanzada</h2>
+      <div class="concept-table">
+        <div class="concept-row"><div class="concept-term">Actualizar un perfil</div><div class="concept-def">Cárgalo, modifica las reglas y guárdalo con el mismo nombre.</div></div>
+        <div class="concept-row"><div class="concept-term">Eliminar un perfil</div><div class="concept-def">Selecciónalo en el desplegable y haz clic en Eliminar.</div></div>
+        <div class="concept-row"><div class="concept-term">Ubicación de datos</div><div class="concept-def"><code class="inline-code">%APPDATA%\GCodeEditor\profiles.json</code></div></div>
+      </div>
+    </section>
+
+    <!-- CONFIGURACIÓN -->
+    <section id="configuracion" class="section">
+      <div class="section-header">
+        <div class="section-label">Gestión</div>
+        <h1>Configuración global</h1>
+        <p class="lead">El menú Configuración (parte inferior del panel izquierdo) permite ajustar los valores por defecto que se pre-rellenan al crear nuevas reglas.</p>
+      </div>
+
+      <h2>Valores por defecto de las reglas</h2>
+      <table class="data-table">
+        <thead><tr><th>Ajuste</th><th>Por defecto</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td>Intervalo</td><td>10</td><td>Valor pre-rellenado al abrir el editor de una nueva regla.</td></tr>
+          <tr><td>Z-hop</td><td>2.0 mm</td><td>Distancia de salto Z pre-rellenada para nuevas reglas.</td></tr>
+          <tr><td>Posición limpia X</td><td>0.0 mm</td><td>Coordenada X del punto de limpieza por defecto.</td></tr>
+          <tr><td>Posición limpia Y</td><td>0.0 mm</td><td>Coordenada Y del punto de limpieza por defecto.</td></tr>
+          <tr><td>Velocidad de avance</td><td>3000 mm/min</td><td>Usada cuando no se puede extraer F del estado GCODE previo.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Comportamiento</h2>
+      <div class="concept-table">
+        <div class="concept-row">
+          <div class="concept-term">Omitir capa 0</div>
+          <div class="concept-def"><strong>Activado por defecto.</strong> Ninguna regla se ejecutará en la primera capa. Imprescindible para preservar la adhesión al lecho. No se recomienda desactivar esta opción.</div>
+        </div>
+      </div>
+
+      <h2>Ubicación de archivos</h2>
+      <table class="data-table">
+        <thead><tr><th>Archivo</th><th>Ruta</th></tr></thead>
+        <tbody>
+          <tr><td>Configuración</td><td><code class="inline-code">%APPDATA%\GCodeEditor\settings.json</code></td></tr>
+          <tr><td>Perfiles</td><td><code class="inline-code">%APPDATA%\GCodeEditor\profiles.json</code></td></tr>
+          <tr><td>Copia de seguridad</td><td>Mismo directorio que el original, con extensión <code class="inline-code">.bak</code></td></tr>
+          <tr><td>Guardado automático</td><td>Sufijo <code class="inline-code">_injected_YYYYMMDD_HHMMSS</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FLUJOS DE TRABAJO -->
+    <section id="flujos" class="section">
+      <div class="section-header">
+        <div class="section-label">Referencia</div>
+        <h1>Flujos de trabajo comunes</h1>
+        <p class="lead">Cuatro casos de uso típicos con configuración paso a paso.</p>
+      </div>
+
+      <div class="workflow-card">
+        <div class="wf-header">
+          <div class="wf-num">A</div>
+          <div class="wf-title">Limpieza de boquilla cada 20 capas</div>
+        </div>
+        <div class="wf-body">
+          <div class="wf-config">
+            <div class="wf-field"><span class="wf-key">Intervalo</span><span class="wf-val">20</span></div>
+            <div class="wf-field"><span class="wf-key">Rango de capas</span><span class="wf-val">Sin límites</span></div>
+            <div class="wf-field"><span class="wf-key">Posición limpia</span><span class="wf-val">X=0, Y=0 (esquina del lecho)</span></div>
+            <div class="wf-field"><span class="wf-key">Z-hop</span><span class="wf-val">2.0 mm</span></div>
+          </div>
+          <p>Introduce tu secuencia de barrido como bloque GCODE: retracción, movimiento de barrido, de-retracción.</p>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <div class="wf-header">
+          <div class="wf-num">B</div>
+          <div class="wf-title">Limpieza rápida + purga completa con frecuencias distintas</div>
+        </div>
+        <div class="wf-body">
+          <div class="wf-config">
+            <div class="wf-field"><span class="wf-key">Regla A — Limpieza</span><span class="wf-val">Intervalo=10 · Prioridad=0 · Z-hop=1.5 mm</span></div>
+            <div class="wf-field"><span class="wf-key">Regla B — Purga</span><span class="wf-val">Intervalo=50 · Prioridad=1 · Z-hop=3.0 mm</span></div>
+          </div>
+          <p>En la capa 50, ambas reglas se activan. El motor usa un Z-hop de 3.0 mm (el mayor), ejecuta la Regla A (prioridad 0) y luego la B (prioridad 1) en un único bloque.</p>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <div class="wf-header">
+          <div class="wf-num">C</div>
+          <div class="wf-title">Pausa de inspección solo en las primeras capas</div>
+        </div>
+        <div class="wf-body">
+          <div class="wf-config">
+            <div class="wf-field"><span class="wf-key">Intervalo</span><span class="wf-val">1 (todas las capas)</span></div>
+            <div class="wf-field"><span class="wf-key">Desde / Hasta</span><span class="wf-val">Capa 1 → Capa 5</span></div>
+            <div class="wf-field"><span class="wf-key">GCODE</span><span class="wf-val">M601 (pausa Prusa) o M0 mensaje (Marlin)</span></div>
+          </div>
+          <p>La regla se activa en cada capa, pero el rango la limita a las capas 1–5 únicamente.</p>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <div class="wf-header">
+          <div class="wf-num">D</div>
+          <div class="wf-title">Rutina de refuerzo en la mitad superior de una pieza alta</div>
+        </div>
+        <div class="wf-body">
+          <div class="wf-config">
+            <div class="wf-field"><span class="wf-key">Intervalo</span><span class="wf-val">25</span></div>
+            <div class="wf-field"><span class="wf-key">Desde capa</span><span class="wf-val">200</span></div>
+            <div class="wf-field"><span class="wf-key">Hasta capa</span><span class="wf-val">Sin límite</span></div>
+          </div>
+          <p>La regla se activa cada 25 capas pero solo desde la capa 200 en adelante. Útil para piezas donde la estabilidad térmica importa más a mayor altura.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAGMENTOS -->
+    <section id="fragmentos" class="section">
+      <div class="section-header">
+        <div class="section-label">Referencia</div>
+        <h1>Fragmentos GCODE listos para usar</h1>
+        <p class="lead">Bloques de ejemplo para las rutinas más comunes. Cópialos directamente en el campo Bloque GCODE de tus reglas.</p>
+      </div>
+
+      <div class="snippet-grid">
+        <div class="snippet-card">
+          <div class="snippet-title">Limpieza de boquilla (barra de purga)</div>
+          <div class="code-block"><pre><span class="t-muted">; retracción de seguridad</span>
+G1 E-1.5 F1800
+<span class="t-muted">; mover a la barra de purga</span>
+G1 X5 Y0 F6000
+<span class="t-muted">; barrido de ida</span>
+G1 X50 Y0 F3000
+<span class="t-muted">; barrido de vuelta</span>
+G1 X5 Y0 F3000
+<span class="t-muted">; de-retracción</span>
+G1 E1.5 F800</pre></div>
+        </div>
+
+        <div class="snippet-card">
+          <div class="snippet-title">Pausa de inspección</div>
+          <div class="code-block"><pre><span class="t-muted">; Firmware Prusa</span>
+M601
+
+<span class="t-muted">; Marlin con mensaje LCD</span>
+M0 Inspeccionar pieza</pre></div>
+        </div>
+
+        <div class="snippet-card">
+          <div class="snippet-title">Cambio de filamento</div>
+          <div class="code-block"><pre><span class="t-muted">; Compatible Marlin / Prusa</span>
+M600</pre></div>
+        </div>
+
+        <div class="snippet-card">
+          <div class="snippet-title">Ventilador al máximo</div>
+          <div class="code-block"><pre><span class="t-muted">; Ventilador de capa al 100%</span>
+M106 S255</pre></div>
+        </div>
+
+        <div class="snippet-card">
+          <div class="snippet-title">Notificación sonora</div>
+          <div class="code-block"><pre><span class="t-muted">; Pitido: 1 kHz durante 200 ms</span>
+M300 S1000 P200</pre></div>
+        </div>
+
+        <div class="snippet-card">
+          <div class="snippet-title">Precalentado y espera</div>
+          <div class="code-block"><pre><span class="t-muted">; Estabilizar temperaturas</span>
+M104 S215
+M109 S215
+M140 S60
+M190 S60</pre></div>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">ℹ</div>
+        <div>Todos los fragmentos son ilustrativos. Los comandos exactos dependen del firmware de tu impresora. Consulta la documentación de tu firmware para los M-codes soportados.</div>
+      </div>
+    </section>
+
+    <!-- REFERENCIA TÉCNICA -->
+    <section id="tecnica" class="section">
+      <div class="section-header">
+        <div class="section-label">Referencia</div>
+        <h1>Referencia técnica</h1>
+        <p class="lead">Arquitectura del proyecto, formatos soportados y estructura de archivos.</p>
+      </div>
+
+      <h2>Arquitectura del proyecto</h2>
+      <div class="code-block"><pre>gcode_editor/
+├── main.py                     <span class="t-muted"># Punto de entrada</span>
+├── requirements.txt
+├── GCodeEditor.spec            <span class="t-muted"># Spec de PyInstaller</span>
+├── tests/
+│   └── test_core.py            <span class="t-muted"># 29 tests unitarios</span>
+└── app/
+    ├── core/
+    │   ├── parser.py           <span class="t-muted"># GCodeParser — divide en capas</span>
+    │   ├── engine.py           <span class="t-muted"># InjectionEngine — motor de transformación</span>
+    │   └── validator.py        <span class="t-muted"># GCodeValidator — validación estructural</span>
+    ├── models/
+    │   └── models.py           <span class="t-muted"># InjectionRule, Profile, AppSettings…</span>
+    ├── services/
+    │   ├── file_service.py     <span class="t-muted"># Lectura/escritura/backup de archivos</span>
+    │   └── config_service.py   <span class="t-muted"># Persistencia JSON</span>
+    └── ui/
+        ├── main_window.py      <span class="t-muted"># Ventana principal + controlador</span>
+        ├── rules_panel.py      <span class="t-muted"># Panel izquierdo</span>
+        ├── preview_panel.py    <span class="t-muted"># Panel derecho — preview, summary, diff</span>
+        ├── rule_editor.py      <span class="t-muted"># Diálogo de edición de regla</span>
+        ├── settings_dialog.py  <span class="t-muted"># Diálogo de configuración global</span>
+        ├── highlighter.py      <span class="t-muted"># Resaltado de sintaxis GCODE</span>
+        └── style.py            <span class="t-muted"># Hoja de estilos QSS</span></pre></div>
+
+      <h2>Formatos GCODE soportados</h2>
+      <table class="data-table">
+        <thead><tr><th>Slicer</th><th>Marcador de capa</th><th>Soporte</th></tr></thead>
+        <tbody>
+          <tr><td>PrusaSlicer</td><td><code class="inline-code">;LAYER:&lt;n&gt;</code></td><td><span class="badge badge-green">Completo (primario)</span></td></tr>
+          <tr><td>PrusaSlicer (alt.)</td><td><code class="inline-code">;LAYER_CHANGE</code></td><td><span class="badge badge-green">Completo (fallback)</span></td></tr>
+          <tr><td>Otros slicers</td><td>Variable</td><td><span class="badge badge-amber">Parcial — verificar marcadores</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Cobertura de tests</h2>
+      <div class="card-grid cols-3">
+        <div class="metric-card"><div class="metric-num">29</div><div class="metric-label">Tests totales</div></div>
+        <div class="metric-card"><div class="metric-num">100%</div><div class="metric-label">Pasan en verde</div></div>
+        <div class="metric-card"><div class="metric-num">0</div><div class="metric-label">Dependencias de UI</div></div>
+      </div>
+      <p>Los tests cubren: evaluación de reglas, serialización, detección de capas, agrupación de inyecciones, ordenación por prioridad, detección de conflictos, selección de Z-hop y estructura de salida.</p>
+    </section>
+
+    <!-- PROBLEMAS COMUNES -->
+    <section id="problemas" class="section">
+      <div class="section-header">
+        <div class="section-label">Referencia</div>
+        <h1>Problemas comunes</h1>
+        <p class="lead">Diagnóstico y soluciones para los errores más frecuentes.</p>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-header">
+          <div class="problem-icon">!</div>
+          <div class="problem-title">"No se encontraron marcadores de capa"</div>
+        </div>
+        <div class="problem-body">
+          <p><strong>Causa:</strong> El archivo GCODE no contiene comentarios <code class="inline-code">;LAYER:&lt;n&gt;</code>. Estos los inserta PrusaSlicer al exportar.</p>
+          <p><strong>Solución:</strong> Si usas un slicer diferente, busca en su configuración la opción "comentarios de cambio de capa" o equivalente. El motor también reconoce <code class="inline-code">;LAYER_CHANGE</code> como alternativa.</p>
+        </div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-header">
+          <div class="problem-icon">!</div>
+          <div class="problem-title">Las reglas no se activan</div>
+        </div>
+        <div class="problem-body">
+          <p>Comprueba estos puntos en orden:</p>
+          <ol class="prose-list">
+            <li>La regla tiene la casilla <strong>Activa</strong> marcada (marca de verificación visible).</li>
+            <li>El rango "Desde capa" no es más alto que el número total de capas del archivo.</li>
+            <li>El intervalo no es mayor que el número total de capas.</li>
+            <li>Revisa la pestaña "Resumen de inyección" para ver las capas afectadas antes de procesar.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-header">
+          <div class="problem-icon">!</div>
+          <div class="problem-title">Artefactos de impresión tras la inyección</div>
+        </div>
+        <div class="problem-body">
+          <ul class="prose-list">
+            <li>Aumenta el valor de <strong>Z-hop</strong> para que la boquilla supere la pieza antes de moverse.</li>
+            <li>Asegúrate de que el bloque GCODE no deja el extrusor en modo relativo (G91) ni modifica temperaturas sin restaurarlas.</li>
+            <li>No incluyas <code class="inline-code">G92 E…</code> en tu bloque: el motor lo gestiona automáticamente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-header">
+          <div class="problem-icon">!</div>
+          <div class="problem-title">Diálogo de conflictos de reglas</div>
+        </div>
+        <div class="problem-body">
+          <p>Aparece cuando dos o más reglas comparten el mismo intervalo y posición limpia. No es un error: las reglas se ejecutan secuencialmente en esa posición. Haz clic en <strong>Sí</strong> para continuar, o ajusta las posiciones si no era tu intención.</p>
+        </div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-header">
+          <div class="problem-icon">!</div>
+          <div class="problem-title">El archivo no se abre</div>
+        </div>
+        <div class="problem-body">
+          <ul class="prose-list">
+            <li>Asegúrate de que el archivo tiene extensión <code class="inline-code">.gcode</code>, <code class="inline-code">.g</code> o <code class="inline-code">.nc</code>.</li>
+            <li>Los archivos con codificación inusual pueden mostrar caracteres de reemplazo, lo cual es inofensivo para el procesamiento.</li>
+            <li>Los archivos muy grandes (100 MB+) pueden tardar unos segundos. La aplicación permanece activa durante la carga.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
